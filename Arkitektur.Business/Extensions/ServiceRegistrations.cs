@@ -1,6 +1,6 @@
-﻿using Arkitektur.Business.Services.AboutServices;
-using Arkitektur.Business.Services.AppointmentServices;
-using FluentValidation;
+﻿using FluentValidation;
+using Mapster;
+using MapsterMapper;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
@@ -18,6 +18,9 @@ namespace Arkitektur.Business.Extensions
             .WithScopedLifetime());
 
             services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
+
+            
+            
 
             return services;
         } 
