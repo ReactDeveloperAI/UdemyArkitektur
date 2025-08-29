@@ -11,8 +11,11 @@ namespace Arkitektur.Business.Extensions
 
         public static IServiceCollection AddServicesExt(this IServiceCollection services)
         {
-            services.AddScoped<IAboutService, AboutService>();
-            services.AddScoped<IAppointmentService, AppointmentService>();
+            services.Scan(opt => opt
+            .FromAssemblyOf<BusinessAssembly>()
+            .AddClasses(x => x.Where(t => t.Name.EndsWith("Service")))
+            .AsImplementedInterfaces()
+            .WithScopedLifetime());
 
             services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
