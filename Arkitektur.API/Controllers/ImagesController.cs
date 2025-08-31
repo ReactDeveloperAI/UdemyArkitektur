@@ -1,5 +1,4 @@
 ﻿using Arkitektur.Business.Services.FileServices;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Arkitektur.API.Controllers
