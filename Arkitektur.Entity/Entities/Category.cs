@@ -1,11 +1,10 @@
 ﻿using Arkitektur.Entity.Entities.Common;
 
-namespace Arkitektur.Entity.Entities
-{
-    public class Category: BaseEntity
-    {
-        public string CategoryName { get; set; }
+namespace Arkitektur.Entity.Entities;
 
-        public IList<Project> Projects { get; set; }
-    }
+public class Category: BaseEntity
+{
+    public string CategoryName { get; set; }
+
+    public IList<Project> Projects { get; set; }
 }

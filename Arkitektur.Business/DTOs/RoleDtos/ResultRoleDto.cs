@@ -4,9 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Arkitektur.Business.DTOs.RoleDtos
+namespace Arkitektur.Business.DTOs.RoleDtos;
+
+public record ResultRoleDto(string Name)
 {
-    public record ResultRoleDto(string Name)
-    {
-    }
 }

@@ -11,72 +11,71 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Arkitektur.Business.Services.AppointmentServices
+namespace Arkitektur.Business.Services.AppointmentServices;
+
+public class AppointmentService(IGenericRepository<Appointment> _repository,
+    IUnitOfWork _unitOfWork,
+    IValidator<Appointment> _validator) : IAppointmentService
 {
-    public class AppointmentService(IGenericRepository<Appointment> _repository,
-                                    IUnitOfWork _unitOfWork,
-                                    IValidator<Appointment> _validator) : IAppointmentService
+    public async Task<BaseResult<object>> CreateAsync(CreateAppointmentDto appointmentDto)
     {
-        public async Task<BaseResult<object>> CreateAsync(CreateAppointmentDto appointmentDto)
+        var appointment = appointmentDto.Adapt<Appointment>();
+
+        var validationResult = await _validator.ValidateAsync(appointment);
+        if (!validationResult.IsValid)
         {
-            var appointment = appointmentDto.Adapt<Appointment>();
-
-            var validationResult = await _validator.ValidateAsync(appointment);
-            if (!validationResult.IsValid)
-            {
-                return BaseResult<object>.Fail(validationResult.Errors);
-            }
-
-            await _repository.CreateAsync(appointment);
-            var result = await _unitOfWork.SaveChangesAsync();
-            return result ? BaseResult<object>.Success(appointment) : BaseResult<object>.Fail("Create Failed");
+            return BaseResult<object>.Fail(validationResult.Errors);
         }
 
-        public async Task<BaseResult<object>> DeleteAsync(int id)
-        {
-            var appointment = await _repository.GetByIdAsync(id);
-            if(appointment is null)
-            {
-                return BaseResult<object>.Fail("Appointment Not Found");
-            }
+        await _repository.CreateAsync(appointment);
+        var result = await _unitOfWork.SaveChangesAsync();
+        return result ? BaseResult<object>.Success(appointment) : BaseResult<object>.Fail("Create Failed");
+    }
 
-             _repository.Delete(appointment);
-            var result = await _unitOfWork.SaveChangesAsync();
-            return result ? BaseResult<object>.Success() : BaseResult<object>.Fail("Delete Failed");
+    public async Task<BaseResult<object>> DeleteAsync(int id)
+    {
+        var appointment = await _repository.GetByIdAsync(id);
+        if(appointment is null)
+        {
+            return BaseResult<object>.Fail("Appointment Not Found");
         }
 
-        public async Task<BaseResult<List<ResultAppointmentDto>>> GetAllAsync()
+        _repository.Delete(appointment);
+        var result = await _unitOfWork.SaveChangesAsync();
+        return result ? BaseResult<object>.Success() : BaseResult<object>.Fail("Delete Failed");
+    }
+
+    public async Task<BaseResult<List<ResultAppointmentDto>>> GetAllAsync()
+    {
+        var appointments = await _repository.GetAllAsync();
+        var mappedResult = appointments.Adapt<List<ResultAppointmentDto>>();
+        return BaseResult<List<ResultAppointmentDto>>.Success(mappedResult);
+    }
+
+    public async Task<BaseResult<ResultAppointmentDto>> GetByIdAsync(int id)
+    {
+        var appointment = await _repository.GetByIdAsync(id);
+        if(appointment is null)
         {
-            var appointments = await _repository.GetAllAsync();
-            var mappedResult = appointments.Adapt<List<ResultAppointmentDto>>();
-            return BaseResult<List<ResultAppointmentDto>>.Success(mappedResult);
+            return BaseResult<ResultAppointmentDto>.Fail("Appointment Not Found");
         }
 
-        public async Task<BaseResult<ResultAppointmentDto>> GetByIdAsync(int id)
+        var mappedResult = appointment.Adapt<ResultAppointmentDto>();
+        return BaseResult<ResultAppointmentDto>.Success(mappedResult);
+
+    }
+
+    public async Task<BaseResult<object>> UpdateAsync(UpdateAppointmentDto appointmentDto)
+    {
+        var appointment = appointmentDto.Adapt<Appointment>();
+        var validationResult = await _validator.ValidateAsync(appointment);
+        if (!validationResult.IsValid)
         {
-            var appointment = await _repository.GetByIdAsync(id);
-            if(appointment is null)
-            {
-                return BaseResult<ResultAppointmentDto>.Fail("Appointment Not Found");
-            }
-
-            var mappedResult = appointment.Adapt<ResultAppointmentDto>();
-            return BaseResult<ResultAppointmentDto>.Success(mappedResult);
-
+            return BaseResult<object>.Fail(validationResult.Errors);
         }
 
-        public async Task<BaseResult<object>> UpdateAsync(UpdateAppointmentDto appointmentDto)
-        {
-            var appointment = appointmentDto.Adapt<Appointment>();
-            var validationResult = await _validator.ValidateAsync(appointment);
-            if (!validationResult.IsValid)
-            {
-                return BaseResult<object>.Fail(validationResult.Errors);
-            }
-
-            _repository.Update(appointment);
-            var result = await _unitOfWork.SaveChangesAsync();
-            return result ? BaseResult<object>.Success() : BaseResult<object>.Fail("Update Failed");
-        }
+        _repository.Update(appointment);
+        var result = await _unitOfWork.SaveChangesAsync();
+        return result ? BaseResult<object>.Success() : BaseResult<object>.Fail("Update Failed");
     }
 }

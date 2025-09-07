@@ -6,15 +6,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Arkitektur.Business.Services.ProjectServices
+namespace Arkitektur.Business.Services.ProjectServices;
+
+public interface IProjectService
 {
-    public interface IProjectService
-    {
-        Task<BaseResult<List<ResultProjectDto>>> GetAllAsync();
-        Task<BaseResult<List<ResultProjectDto>>> GetProjectsWithCategories();
-        Task<BaseResult<ResultProjectDto>> GetByIdAsync(int id);
-        Task<BaseResult<object>> CreateAsync(CreateProjectDto ProjectDto);
-        Task<BaseResult<object>> DeleteAsync(int id);
-        Task<BaseResult<object>> UpdateAsync(UpdateProjectDto ProjectDto);
-    }
+    Task<BaseResult<List<ResultProjectDto>>> GetAllAsync();
+    Task<BaseResult<List<ResultProjectDto>>> GetProjectsWithCategories();
+    Task<BaseResult<ResultProjectDto>> GetByIdAsync(int id);
+    Task<BaseResult<object>> CreateAsync(CreateProjectDto ProjectDto);
+    Task<BaseResult<object>> DeleteAsync(int id);
+    Task<BaseResult<object>> UpdateAsync(UpdateProjectDto ProjectDto);
 }

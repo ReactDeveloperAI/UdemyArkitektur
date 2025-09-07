@@ -5,10 +5,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Arkitektur.Entity.Entities
+namespace Arkitektur.Entity.Entities;
+
+public class Subscribe: BaseEntity
 {
-    public class Subscribe: BaseEntity
-    {
-        public string Email { get; set; }
-    }
+    public string Email { get; set; }
 }

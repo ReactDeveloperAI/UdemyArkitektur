@@ -5,9 +5,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Arkitektur.Entity.Entities
+namespace Arkitektur.Entity.Entities;
+
+public class AppRole: IdentityRole<int>
 {
-    public class AppRole: IdentityRole<int>
-    {
-    }
 }

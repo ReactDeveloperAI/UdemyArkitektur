@@ -2,76 +2,75 @@
 using Microsoft.AspNetCore.Identity;
 using System.Text.Json.Serialization;
 
-namespace Arkitektur.Business.Base
+namespace Arkitektur.Business.Base;
+
+public class BaseResult<T>
 {
-    public class BaseResult<T>
+    public T? Data { get; set; }
+
+    public IEnumerable<object> Errors { get; set; }
+
+    [JsonIgnore]
+    public bool IsSuccessful => Errors==null || !Errors.Any();
+
+    [JsonIgnore]
+    public bool IsFailure => !IsSuccessful;
+
+
+
+    public static BaseResult<T> Success(T? data)
     {
-        public T? Data { get; set; }
+        return new BaseResult<T> { Data = data };
+    }
 
-        public IEnumerable<object> Errors { get; set; }
+    public static BaseResult<T> Success()
+    {
+        return new BaseResult<T> { Errors=null};
+    }
 
-        [JsonIgnore]
-        public bool IsSuccessful => Errors==null || !Errors.Any();
+    public static BaseResult<T> Fail(string errorMessage)
+    {
+        return new BaseResult<T> { Errors = new[] { new {ErrorMessage=errorMessage } } };
+    }
 
-        [JsonIgnore]
-        public bool IsFailure => !IsSuccessful;
+    public static BaseResult<T> Fail(List<ValidationFailure> errorMessages)
+    {
 
-
-
-        public static BaseResult<T> Success(T? data)
-        {
-            return new BaseResult<T> { Data = data };
-        }
-
-        public static BaseResult<T> Success()
-        {
-            return new BaseResult<T> { Errors=null};
-        }
-
-        public static BaseResult<T> Fail(string errorMessage)
-        {
-            return new BaseResult<T> { Errors = new[] { new {ErrorMessage=errorMessage } } };
-        }
-
-        public static BaseResult<T> Fail(List<ValidationFailure> errorMessages)
-        {
-
-            IEnumerable<object> errors = (from error in errorMessages
-                                          select new
-                                          {
-                                              PropertyName = error.PropertyName,
-                                              ErrorMessage = error.ErrorMessage
-                                          }).ToList();
-
-            return new BaseResult<T>
+        IEnumerable<object> errors = (from error in errorMessages
+            select new
             {
-                Errors = errors,
-            };
+                PropertyName = error.PropertyName,
+                ErrorMessage = error.ErrorMessage
+            }).ToList();
+
+        return new BaseResult<T>
+        {
+            Errors = errors,
+        };
 
 
             
               
-        }
+    }
 
-        public static BaseResult<T> Fail(IEnumerable<IdentityError> errorMessages)
-        {
+    public static BaseResult<T> Fail(IEnumerable<IdentityError> errorMessages)
+    {
 
-            IEnumerable<object> errors = (from error in errorMessages
-                                          select new
-                                          {
-                                              PropertyName = error.Code,
-                                              ErrorMessage = error.Description
-                                          }).ToList();
-
-            return new BaseResult<T>
+        IEnumerable<object> errors = (from error in errorMessages
+            select new
             {
-                Errors = errors,
-            };
+                PropertyName = error.Code,
+                ErrorMessage = error.Description
+            }).ToList();
+
+        return new BaseResult<T>
+        {
+            Errors = errors,
+        };
 
 
 
-
-        }
 
     }
+
 }
