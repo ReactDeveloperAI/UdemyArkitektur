@@ -3,11 +3,14 @@ using Arkitektur.Business.Services.AboutServices;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Specialized;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Arkitektur.API.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+
+
 public class AboutsController(IAboutService aboutService) : ControllerBase
 {
 
