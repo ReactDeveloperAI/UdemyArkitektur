@@ -6,7 +6,7 @@ namespace Arkitektur.WebUI.Services.CategoryServices
     public interface ICategoryService
     {
         Task<BaseResult<List<ResultCategoryDto>>> GetAllAsync();
-        Task<BaseResult<ResultCategoryDto>> GetByIdAsync(int id);
+        Task<BaseResult<UpdateCategoryDto>> GetByIdAsync(int id);
         Task<BaseResult<object>> CreateAsync(CreateCategoryDto categoryDto);
         Task<BaseResult<object>> UpdateAsync(UpdateCategoryDto categoryDto);
         Task<BaseResult<object>> DeleteAsync(int id);

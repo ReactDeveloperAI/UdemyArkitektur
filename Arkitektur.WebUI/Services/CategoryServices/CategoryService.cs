@@ -10,9 +10,9 @@ namespace Arkitektur.WebUI.Services.CategoryServices
             return await _client.GetFromJsonAsync<BaseResult<List<ResultCategoryDto>>>("categories");
         }
 
-        public async Task<BaseResult<ResultCategoryDto>> GetByIdAsync(int id)
+        public async Task<BaseResult<UpdateCategoryDto>> GetByIdAsync(int id)
         {
-            return await _client.GetFromJsonAsync<BaseResult<ResultCategoryDto>>("categories/" + id);
+            return await _client.GetFromJsonAsync<BaseResult<UpdateCategoryDto>>("categories/" + id);
         }
 
         public async Task<BaseResult<object>> CreateAsync(CreateCategoryDto categoryDto)
