@@ -1,9 +1,10 @@
 ﻿using Arkitektur.WebUI.Base;
 using Arkitektur.WebUI.DTOs.CategoryDtos;
+using Arkitektur.WebUI.Exceptions;
 
 namespace Arkitektur.WebUI.Services.CategoryServices
 {
-    public class CategoryService(HttpClient _client): ICategoryService
+    public class CategoryService(HttpClient _client) : ICategoryService
     {
         public async Task<BaseResult<List<ResultCategoryDto>>> GetAllAsync()
         {
@@ -18,14 +19,18 @@ namespace Arkitektur.WebUI.Services.CategoryServices
         public async Task<BaseResult<object>> CreateAsync(CreateCategoryDto categoryDto)
         {
             var response = await _client.PostAsJsonAsync("categories", categoryDto);
-            return await response.Content.ReadFromJsonAsync<BaseResult<object>>();
-            
+            var result = await response.Content.ReadFromJsonAsync<BaseResult<object>>();
+            return result.IsFailure ? throw new ApiValidationException(result.Errors) : result;
+
+
+
         }
 
         public async Task<BaseResult<object>> UpdateAsync(UpdateCategoryDto categoryDto)
         {
             var response = await _client.PutAsJsonAsync("categories", categoryDto);
-            return await response.Content.ReadFromJsonAsync<BaseResult<object>>();
+            var result = await response.Content.ReadFromJsonAsync<BaseResult<object>>();
+            return result.IsFailure ? throw new ApiValidationException(result.Errors) : result;
         }
 
         public async Task<BaseResult<object>> DeleteAsync(int id)

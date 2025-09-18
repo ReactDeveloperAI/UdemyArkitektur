@@ -1,4 +1,5 @@
-﻿using Arkitektur.WebUI.DTOs.CategoryDtos;
+﻿using System.ComponentModel.DataAnnotations;
+using Arkitektur.WebUI.DTOs.CategoryDtos;
 using Arkitektur.WebUI.Services.CategoryServices;
 using Microsoft.AspNetCore.Mvc;
 
@@ -21,17 +22,7 @@ namespace Arkitektur.WebUI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateCategory(CreateCategoryDto categoryDto)
         {
-            var response = await _categoryService.CreateAsync(categoryDto);
-            if (response.IsFailure)
-            {
-                foreach (var error in response.Errors)
-                {
-                    ModelState.AddModelError(error.PropertyName,error.ErrorMessage);
-                }
-
-                return View(categoryDto);
-            }
-
+            await _categoryService.CreateAsync(categoryDto);
             return RedirectToAction(nameof(Index));
         }
 
@@ -44,24 +35,13 @@ namespace Arkitektur.WebUI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> EditCategory(UpdateCategoryDto categoryDto)
         {
-            var response = await _categoryService.UpdateAsync(categoryDto);
-            if (response.IsFailure)
-            {
-                foreach (var error in response.Errors)
-                {
-                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
-                }
-
-                return View(categoryDto);
-            }
-
+            await _categoryService.UpdateAsync(categoryDto);
             return RedirectToAction(nameof(Index));
         }
 
         public async Task<IActionResult> DeleteCategory(int id)
         {
             await _categoryService.DeleteAsync(id);
-            await Task.Delay(2000);
             return RedirectToAction(nameof(Index));
         }
     }

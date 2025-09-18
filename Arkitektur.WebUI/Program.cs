@@ -1,11 +1,15 @@
 using Arkitektur.WebUI.Extensions;
+using Arkitektur.WebUI.Filters;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddHttpClientServices(builder.Configuration);
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    options.Filters.Add<ValidationExceptionFilter>();
+});
 
 var app = builder.Build();
 

@@ -48,11 +48,6 @@
     }).then((result) => {
       if (result.isConfirmed) {
 
-          Swal.fire({
-          title: "Silindi!",
-          text: "Bu öğe başarıyla silindi.",
-          icon: "success"
-        });
 
           window.location.href = "/Admin/Category/DeleteCategory/"+id;
 
