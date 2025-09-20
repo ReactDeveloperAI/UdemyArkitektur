@@ -1,5 +1,7 @@
 ﻿using System.Net.Http.Headers;
+using Arkitektur.WebUI.Options;
 using Arkitektur.WebUI.Services.CategoryServices;
+using Arkitektur.WebUI.Services.ProjectServices;
 
 namespace Arkitektur.WebUI.Extensions
 {
@@ -9,9 +11,17 @@ namespace Arkitektur.WebUI.Extensions
         public static void AddHttpClientServices(this IServiceCollection services, IConfiguration configuration)
         {
 
+            var apiOptions = configuration.GetSection(nameof(ApiOptions)).Get<ApiOptions>();
+
             services.AddHttpClient<ICategoryService, CategoryService>(options =>
             {
-                options.BaseAddress = new Uri("https://localhost:7100/api/");
+                options.BaseAddress = new Uri(apiOptions.BaseUrl);
+
+            });
+
+            services.AddHttpClient<IProjectService, ProjectService>(options =>
+            {
+                options.BaseAddress = new Uri(apiOptions.BaseUrl);
 
             });
         }

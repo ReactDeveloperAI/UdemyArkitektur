@@ -1,6 +1,5 @@
 ﻿using Arkitektur.Business.DTOs.CategoryDtos;
 using Arkitektur.Business.Services.CategoryServices;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Arkitektur.API.Controllers;
