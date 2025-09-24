@@ -1,12 +1,17 @@
-﻿namespace Arkitektur.WebUI.DTOs.ProjectDtos
+﻿using System.Text.Json.Serialization;
+
+namespace Arkitektur.WebUI.DTOs.ProjectDtos
 {
-    public record UpdateProjectDto(int Id,
-        string? ImageUrl,
-        string? Title,
-        string? Description,
-        string? Item1,
-        string? Item2,
-        string? Item3,
-        int CategoryId
-    );
+    public class UpdateProjectDto
+    {
+        public string? ImageUrl { get; set; }
+        [JsonIgnore]
+        public IFormFile? File { get; set; }
+        public string? Title { get; set; }
+        public string? Description { get; set; }
+        public string? Item1 { get; set; }
+        public string? Item2 { get; set; }
+        public string? Item3 { get; set; }
+        public int CategoryId { get; set; }
+    }
 }

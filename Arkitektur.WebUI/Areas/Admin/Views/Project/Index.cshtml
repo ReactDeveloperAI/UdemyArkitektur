@@ -12,11 +12,8 @@
 <table class="table table-bordered table-hover">
     <tr>
         <th>#</th>
-        <th>Proje Başlığı</th>
+        <th colspan="2">Proje Başlığı</th>
         <th>Açıklama</th>
-        <th>Madde 1</th>
-        <th>Madde 2</th>
-        <th>Madde 3</th>
         <th>Kategori</th>
         <th>İşlemler</th>
     </tr>
@@ -27,11 +24,8 @@
         count++;
         <tr>
             <th>@count</th>
-            <td><img src="@item.ImageUrl" style="height:75px:width:75px"/>  @item.Title</td>
+            <td colspan="2"><img src="@item.ImageUrl" style="height:100px;width:100px"/>  @item.Title</td>
             <td>@item.Description</td>
-            <td>@item.Item1</td>
-            <td>@item.Item2</td>
-            <td>@item.Item3</td>
             <td>@item.Category.CategoryName</td>
             <td>
                 <button onclick="deleteProject(@item.Id)" class="btn btn-outline-danger"><i class="fa fa-trash"></i>  Sil</button>

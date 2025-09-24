@@ -1,10 +1,11 @@
 ﻿using Arkitektur.WebUI.Base;
 using Arkitektur.WebUI.DTOs.ProjectDtos;
 using Arkitektur.WebUI.Exceptions;
+using Arkitektur.WebUI.Services.FileServices;
 
 namespace Arkitektur.WebUI.Services.ProjectServices
 {
-    public class ProjectService(HttpClient _client): IProjectService
+    public class ProjectService(HttpClient _client, IFileService _fileService): IProjectService
     {
         public async Task<BaseResult<List<ResultProjectDto>>> GetAllAsync()
         {
@@ -18,6 +19,8 @@ namespace Arkitektur.WebUI.Services.ProjectServices
 
         public async Task<BaseResult<object>> CreateAsync(CreateProjectDto projectDto)
         {
+            var imageResponse = await _fileService.UploadFileAsync(projectDto.File);
+            projectDto.ImageUrl = imageResponse.Data.ImageUrl;
             var response = await _client.PostAsJsonAsync("projects", projectDto);
             var result = await response.Content.ReadFromJsonAsync<BaseResult<object>>();
             return result.IsFailure ? throw new ApiValidationException(result.Errors) : result; 
@@ -25,6 +28,11 @@ namespace Arkitektur.WebUI.Services.ProjectServices
 
         public async Task<BaseResult<object>> UpdateAsync(UpdateProjectDto projectDto)
         {
+            if (projectDto.File is not null)
+            {
+                var imageResponse = await _fileService.UploadFileAsync(projectDto.File);
+                projectDto.ImageUrl = imageResponse.Data.ImageUrl;
+            }
             var response = await _client.PutAsJsonAsync("projects", projectDto);
             var result = await response.Content.ReadFromJsonAsync<BaseResult<object>>();
             return result.IsFailure ? throw new ApiValidationException(result.Errors) : result;

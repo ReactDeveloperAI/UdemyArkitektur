@@ -23,8 +23,9 @@ namespace Arkitektur.WebUI.Services.FileServices
 
             form.Add(streamContent,"file",file.FileName);
 
-            var response = await _client.PostAsync("images", form);
+            var response = await _client.PostAsync("images/upload", form);
 
+           
             if (!response.IsSuccessStatusCode)
             {
                 throw new ApiValidationException([new Error { PropertyName = "file", ErrorMessage = "Dosya yüklenirken bir hata oluştu" }]);
