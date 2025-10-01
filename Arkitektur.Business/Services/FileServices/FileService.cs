@@ -1,4 +1,5 @@
-﻿using Amazon.S3;
+﻿using System.Net;
+using Amazon.S3;
 using Amazon.S3.Model;
 using Arkitektur.Business.Base;
 using Microsoft.AspNetCore.Http;
@@ -9,6 +10,26 @@ namespace Arkitektur.Business.Services.FileServices;
 public class FileService(IAmazonS3 _s3Client, IConfiguration _configuration) : IFileService
 {
     private readonly string _bucketName = _configuration["AWS:BucketName"];
+
+    public async Task<BaseResult<object>> DeleteFileAsync(string imageUrl)
+    {
+        var uri = new Uri(imageUrl);
+        var fileKey = uri.AbsolutePath.TrimStart('/');
+        var request = new DeleteObjectRequest
+        {
+            BucketName = _bucketName,
+            Key = fileKey
+        };
+
+       var response = await _s3Client.DeleteObjectAsync(request);
+       if (response.HttpStatusCode == HttpStatusCode.NoContent)
+       {
+            return BaseResult<object>.Success();
+       }
+
+       return BaseResult<object>.Fail("Delete Failed");
+    }
+
     public async Task<BaseResult<object>> UploadImageToS3Async(IFormFile? file)
     {
             

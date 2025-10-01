@@ -30,6 +30,7 @@ namespace Arkitektur.WebUI.Services.ProjectServices
         {
             if (projectDto.File is not null)
             {
+                await _fileService.DeleteFileAsync(projectDto.ImageUrl);
                 var imageResponse = await _fileService.UploadFileAsync(projectDto.File);
                 projectDto.ImageUrl = imageResponse.Data.ImageUrl;
             }
@@ -40,6 +41,8 @@ namespace Arkitektur.WebUI.Services.ProjectServices
 
         public async Task<BaseResult<object>> DeleteAsync(int id)
         {
+            var project = await _client.GetFromJsonAsync<BaseResult<ResultProjectDto>>("projects/" + id);
+            await _fileService.DeleteFileAsync(project.Data.ImageUrl);
             var response = await _client.DeleteAsync("projects/" + id);
             return await response.Content.ReadFromJsonAsync<BaseResult<object>>();
         }

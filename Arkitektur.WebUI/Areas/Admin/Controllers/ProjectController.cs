@@ -19,6 +19,8 @@ namespace Arkitektur.WebUI.Areas.Admin.Controllers
                     Text = category.CategoryName,
                     Value = category.Id.ToString()
                 }).ToList();
+
+
         }
 
         public async Task<IActionResult> Index()
@@ -38,6 +40,21 @@ namespace Arkitektur.WebUI.Areas.Admin.Controllers
         {
             await GetCategories();
             await _projectService.CreateAsync(projectDto);
+            return RedirectToAction(nameof(Index));
+        }
+
+        public async Task<IActionResult> UpdateProject(int id)
+        {
+            await GetCategories();
+            var response = await _projectService.GetByIdAsync(id);
+            return View(response.Data);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateProject(UpdateProjectDto projectDto)
+        {
+            await GetCategories();
+            await _projectService.UpdateAsync(projectDto);
             return RedirectToAction(nameof(Index));
         }
     }

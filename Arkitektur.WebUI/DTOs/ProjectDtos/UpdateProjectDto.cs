@@ -4,6 +4,7 @@ namespace Arkitektur.WebUI.DTOs.ProjectDtos
 {
     public class UpdateProjectDto
     {
+        public int Id { get; set; }
         public string? ImageUrl { get; set; }
         [JsonIgnore]
         public IFormFile? File { get; set; }

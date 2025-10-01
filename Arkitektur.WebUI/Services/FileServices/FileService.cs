@@ -7,6 +7,17 @@ namespace Arkitektur.WebUI.Services.FileServices
 {
     public class FileService(HttpClient _client) : IFileService
     {
+        public async Task<BaseResult<object>> DeleteFileAsync(string imageUrl)
+        {
+            var response = await _client.DeleteAsync($"images?imageUrl={imageUrl}");
+            if (!response.IsSuccessStatusCode)
+            {
+                throw new ApiValidationException([new Error { PropertyName = "file", ErrorMessage = "Resim Güncellenirken bir hata oluştu" }]);
+            }
+
+            return new BaseResult<object>() { IsSuccessful = true, IsFailure = false};
+        }
+
         public async Task<BaseResult<ResultFileDto>> UploadFileAsync(IFormFile file)
         {
             var form = new MultipartFormDataContent();
