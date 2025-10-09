@@ -57,5 +57,12 @@ namespace Arkitektur.WebUI.Areas.Admin.Controllers
             await _projectService.UpdateAsync(projectDto);
             return RedirectToAction(nameof(Index));
         }
+
+        
+        public async Task<IActionResult> DeleteProject(int id)
+        {
+            await _projectService.DeleteAsync(id);
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

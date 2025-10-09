@@ -9,13 +9,8 @@ namespace Arkitektur.WebUI.Services.FileServices
     {
         public async Task<BaseResult<object>> DeleteFileAsync(string imageUrl)
         {
-            var response = await _client.DeleteAsync($"images?imageUrl={imageUrl}");
-            if (!response.IsSuccessStatusCode)
-            {
-                throw new ApiValidationException([new Error { PropertyName = "file", ErrorMessage = "Resim Güncellenirken bir hata oluştu" }]);
-            }
-
-            return new BaseResult<object>() { IsSuccessful = true, IsFailure = false};
+            await _client.DeleteAsync($"images?imageUrl={imageUrl}");
+            return new BaseResult<object>() { IsSuccessful = true, IsFailure = false };
         }
 
         public async Task<BaseResult<ResultFileDto>> UploadFileAsync(IFormFile file)
@@ -24,19 +19,19 @@ namespace Arkitektur.WebUI.Services.FileServices
 
             if (file is null && file.Length <= 0)
             {
-                throw new ApiValidationException([new Error{PropertyName = "file",ErrorMessage = "Lütfen bir dosya seçin."}]);
+                throw new ApiValidationException([new Error { PropertyName = "file", ErrorMessage = "Lütfen bir dosya seçin." }]);
             }
 
-        
+
 
             var streamContent = new StreamContent(file.OpenReadStream());
             streamContent.Headers.ContentType = new MediaTypeHeaderValue(file.ContentType);
 
-            form.Add(streamContent,"file",file.FileName);
+            form.Add(streamContent, "file", file.FileName);
 
             var response = await _client.PostAsync("images/upload", form);
 
-           
+
             if (!response.IsSuccessStatusCode)
             {
                 throw new ApiValidationException([new Error { PropertyName = "file", ErrorMessage = "Dosya yüklenirken bir hata oluştu" }]);
@@ -44,7 +39,7 @@ namespace Arkitektur.WebUI.Services.FileServices
 
             return await response.Content.ReadFromJsonAsync<BaseResult<ResultFileDto>>();
 
-        
+
         }
     }
 }
