@@ -1,6 +1,5 @@
 ﻿using Arkitektur.WebUI.Base;
 using Arkitektur.WebUI.DTOs.AboutDtos;
-using Arkitektur.WebUI.DTOs.AboutDtos;
 using Arkitektur.WebUI.Exceptions;
 using Arkitektur.WebUI.Services.FileServices;
 

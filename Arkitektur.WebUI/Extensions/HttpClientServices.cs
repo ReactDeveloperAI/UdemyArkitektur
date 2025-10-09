@@ -1,5 +1,6 @@
 ﻿using System.Net.Http.Headers;
 using Arkitektur.WebUI.Options;
+using Arkitektur.WebUI.Services.AboutServices;
 using Arkitektur.WebUI.Services.CategoryServices;
 using Arkitektur.WebUI.Services.FileServices;
 using Arkitektur.WebUI.Services.ProjectServices;
@@ -21,6 +22,12 @@ namespace Arkitektur.WebUI.Extensions
             });
 
             services.AddHttpClient<IProjectService, ProjectService>(options =>
+            {
+                options.BaseAddress = new Uri(apiOptions.BaseUrl);
+
+            });
+
+            services.AddHttpClient<IAboutService, AboutService>(options =>
             {
                 options.BaseAddress = new Uri(apiOptions.BaseUrl);
 
