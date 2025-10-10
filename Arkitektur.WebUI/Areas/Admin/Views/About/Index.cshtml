@@ -5,6 +5,11 @@
 }
 
 <h3>Hakkımızda</h3>
+
+<div class="alert alert-warning">
+	<h6><strong>Lütfen proje görsel bütünlüğü açısından yalnızca 1 adet veri girişi yapınız.</strong></h6>
+</div>
+
 @{
 	int count = 0;
 }
@@ -27,8 +32,8 @@
 			<td>@item.Description</td>
 			<td>@item.StartYear</td>
 			<td>
-				<button onclick="deleteAbout(@item.Id)" class="btn btn-outline-danger"><i class="fa fa-trash"></i>  Sil</button>
-				<a href="/Admin/About/UpdateAbout/@item.Id" class="btn btn-outline-info"><i class="fa fa-edit"></i> Güncelle</a>
+				<button onclick="deleteAbout(@item.Id)" class="btn btn-outline-danger"  ><i class="fa fa-trash"></i> </button>
+				<a  href="/Admin/About/UpdateAbout/@item.Id" class="btn btn-outline-info"><i class="fa fa-edit"></i> </a>
 			</td>
 		</tr>
 	}
