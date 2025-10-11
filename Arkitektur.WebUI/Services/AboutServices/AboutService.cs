@@ -1,4 +1,5 @@
-﻿using Arkitektur.WebUI.Base;
+﻿using System.CodeDom;
+using Arkitektur.WebUI.Base;
 using Arkitektur.WebUI.DTOs.AboutDtos;
 using Arkitektur.WebUI.Exceptions;
 using Arkitektur.WebUI.Services.FileServices;
@@ -20,6 +21,10 @@ namespace Arkitektur.WebUI.Services.AboutServices
         public async Task<BaseResult<object>> CreateAsync(CreateAboutDto aboutDto)
         {
             var imageResponse = await _fileService.UploadFileAsync(aboutDto.File);
+            if (imageResponse.IsFailure)
+            {
+                throw new ApiValidationException(imageResponse.Errors);
+            }
             aboutDto.ImageUrl = imageResponse.Data.ImageUrl;
             var response = await _client.PostAsJsonAsync("Abouts", aboutDto);
             var result = await response.Content.ReadFromJsonAsync<BaseResult<object>>();

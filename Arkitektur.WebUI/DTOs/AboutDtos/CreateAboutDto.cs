@@ -8,7 +8,7 @@ namespace Arkitektur.WebUI.DTOs.AboutDtos
         public string? Description { get; set; }
         public int StartYear { get; set; }
         [JsonIgnore]
-        public IFormFile File { get; set; }
+        public IFormFile? File { get; set; }
         public string? ImageUrl { get; set; }
     }
 }

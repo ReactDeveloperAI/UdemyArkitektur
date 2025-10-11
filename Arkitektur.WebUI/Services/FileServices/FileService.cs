@@ -17,7 +17,7 @@ namespace Arkitektur.WebUI.Services.FileServices
         {
             var form = new MultipartFormDataContent();
 
-            if (file is null && file.Length <= 0)
+            if (file is null)
             {
                 throw new ApiValidationException([new Error { PropertyName = "file", ErrorMessage = "Lütfen bir dosya seçin." }]);
             }

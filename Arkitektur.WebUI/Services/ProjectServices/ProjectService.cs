@@ -20,6 +20,10 @@ namespace Arkitektur.WebUI.Services.ProjectServices
         public async Task<BaseResult<object>> CreateAsync(CreateProjectDto projectDto)
         {
             var imageResponse = await _fileService.UploadFileAsync(projectDto.File);
+            if (imageResponse.IsFailure)
+            {
+                throw new ApiValidationException(imageResponse.Errors);
+            }
             projectDto.ImageUrl = imageResponse.Data.ImageUrl;
             var response = await _client.PostAsJsonAsync("projects", projectDto);
             var result = await response.Content.ReadFromJsonAsync<BaseResult<object>>();
