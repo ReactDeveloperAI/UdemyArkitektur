@@ -1,0 +1,67 @@
+﻿@model List<ResultAppointmentDto>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h3>Randevular</h3>
+@{
+	int count = 0;
+}
+<table class="table table-bordered table-hover">
+	<tr>
+		<th>#</th>
+		<th>Ad Soyad</th>
+		<th>Hizmet Türü</th>
+		<th>Tarih</th>
+		<th>Durum</th>
+		<th>İşlemler</th>
+	</tr>
+    
+    
+	@foreach (var item in Model)
+	{
+		count++;
+		<tr>
+			<th>@count</th>
+			<th>@item.NameSurname</th>
+			<th>@item.ServiceName</th>
+			<th>@item.AppointmentDate</th>
+			<th> <span class="badge badge-primary">@item.Status</span>  </th>
+			<td>
+				<button onclick="deleteAppointment(@item.Id)"  class="btn btn-outline-danger"><i class="fa fa-trash"></i> Sil </button>
+				<a href="/Admin/Appointment/EditAppointment/@item.Id" class="btn btn-outline-success"><i class="fa fa-check"></i> Onayla </a>
+				<a href="/Admin/Appointment/EditAppointment/@item.Id" class="btn btn-outline-warning"><i class="fa fa-times"></i> İptal Et </a>
+			</td>
+		</tr>
+	}
+</table>
+
+
+
+
+<script>
+	function deleteAppointment(id){
+
+		Swal.fire({
+			title: "Silmek istediğinize emin misiniz?",
+			text: "Bu işlemi geri alamazsınız!",
+			icon: "warning",
+			showCancelButton: true,
+			confirmButtonColor: "#3085d6",
+			cancelButtonColor: "#d33",
+			confirmButtonText: "Evet, Sil!",
+			cancelButtonText: "İptal"
+		}).then((result) => {
+			if (result.isConfirmed) {
+
+
+				window.location.href = "/Admin/Appointment/DeleteAppointment/"+id;
+
+
+        
+			}
+		});
+
+	}
+</script>

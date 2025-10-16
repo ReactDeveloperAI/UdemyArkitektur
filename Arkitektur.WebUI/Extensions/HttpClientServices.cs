@@ -1,6 +1,7 @@
 ﻿using System.Net.Http.Headers;
 using Arkitektur.WebUI.Options;
 using Arkitektur.WebUI.Services.AboutServices;
+using Arkitektur.WebUI.Services.AppointmentServices;
 using Arkitektur.WebUI.Services.BannerServices;
 using Arkitektur.WebUI.Services.CategoryServices;
 using Arkitektur.WebUI.Services.FileServices;
@@ -35,6 +36,12 @@ namespace Arkitektur.WebUI.Extensions
             });
 
             services.AddHttpClient<IBannerService, BannerService>(options =>
+            {
+                options.BaseAddress = new Uri(apiOptions.BaseUrl);
+
+            });
+
+            services.AddHttpClient<IAppointmentService, AppointmentService>(options =>
             {
                 options.BaseAddress = new Uri(apiOptions.BaseUrl);
 
