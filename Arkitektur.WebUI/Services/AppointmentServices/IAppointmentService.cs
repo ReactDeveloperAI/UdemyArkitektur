@@ -10,5 +10,7 @@ namespace Arkitektur.WebUI.Services.AppointmentServices
         Task<BaseResult<object>> CreateAsync(CreateAppointmentDto appointmentDto);
         Task<BaseResult<object>> UpdateAsync(UpdateAppointmentDto appointmentDto);
         Task<BaseResult<object>> DeleteAsync(int id);
+        Task<BaseResult<object>> ApproveAppointmentAsync(int id);
+        Task<BaseResult<object>> CancelAppointmentAsync(int id);
     }
 }

@@ -39,5 +39,19 @@ namespace Arkitektur.WebUI.Services.AppointmentServices
             var response = await _client.DeleteAsync("appointments/" + id);
             return await response.Content.ReadFromJsonAsync<BaseResult<object>>();
         }
+
+        public async Task<BaseResult<object>> ApproveAppointmentAsync(int id)
+        {
+            var response = await GetByIdAsync(id);
+            var result =  await _client.PatchAsJsonAsync("appointments/approve", response.Data);
+            return await result.Content.ReadFromJsonAsync<BaseResult<object>>();
+        }
+
+        public async Task<BaseResult<object>> CancelAppointmentAsync(int id)
+        {
+            var response = await GetByIdAsync(id);
+            var result = await _client.PatchAsJsonAsync("appointments/cancel", response.Data);
+            return await result.Content.ReadFromJsonAsync<BaseResult<object>>();
+        }
     }
 }

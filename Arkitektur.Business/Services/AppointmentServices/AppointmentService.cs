@@ -3,13 +3,9 @@ using Arkitektur.Business.DTOs.AppointmentDtos;
 using Arkitektur.DataAccess.Repositories;
 using Arkitektur.DataAccess.UOW;
 using Arkitektur.Entity.Entities;
+using Arkitektur.Entity.Enums;
 using FluentValidation;
 using Mapster;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Arkitektur.Business.Services.AppointmentServices;
 
@@ -17,6 +13,24 @@ public class AppointmentService(IGenericRepository<Appointment> _repository,
     IUnitOfWork _unitOfWork,
     IValidator<Appointment> _validator) : IAppointmentService
 {
+    public async Task<BaseResult<object>> ApproveAppointmentAsync(UpdateAppointmentDto appointmentDto)
+    {
+        var appointment = appointmentDto.Adapt<Appointment>();
+        appointment.Status = AppointmentStatus.Approved;
+        _repository.Update(appointment);
+        var result = await _unitOfWork.SaveChangesAsync();
+        return result ? BaseResult<object>.Success(appointment) : BaseResult<object>.Fail("Approve Failed");
+    }
+
+    public async Task<BaseResult<object>> CancelAppointmentAsync(UpdateAppointmentDto appointmentDto)
+    {
+        var appointment = appointmentDto.Adapt<Appointment>();
+        appointment.Status = AppointmentStatus.Cancelled;
+        _repository.Update(appointment);
+        var result = await _unitOfWork.SaveChangesAsync();
+        return result ? BaseResult<object>.Success(appointment) : BaseResult<object>.Fail("Cancel Failed");
+    }
+
     public async Task<BaseResult<object>> CreateAsync(CreateAppointmentDto appointmentDto)
     {
         var appointment = appointmentDto.Adapt<Appointment>();

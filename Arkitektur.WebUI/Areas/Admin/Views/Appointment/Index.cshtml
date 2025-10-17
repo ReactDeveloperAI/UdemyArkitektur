@@ -24,14 +24,15 @@
 		count++;
 		<tr>
 			<th>@count</th>
-			<th>@item.NameSurname</th>
-			<th>@item.ServiceName</th>
-			<th>@item.AppointmentDate</th>
-			<th> <span class="badge badge-primary">@item.Status</span>  </th>
+			<td>@item.NameSurname</td>
+			<td>@item.ServiceName</td>
+			<td>@item.AppointmentDate</td>
+			<td> <span class="badge badge-primary">@item.Status</span>  </td>
 			<td>
-				<button onclick="deleteAppointment(@item.Id)"  class="btn btn-outline-danger"><i class="fa fa-trash"></i> Sil </button>
-				<a href="/Admin/Appointment/EditAppointment/@item.Id" class="btn btn-outline-success"><i class="fa fa-check"></i> Onayla </a>
-				<a href="/Admin/Appointment/EditAppointment/@item.Id" class="btn btn-outline-warning"><i class="fa fa-times"></i> İptal Et </a>
+				<button title="Sil" onclick="deleteAppointment(@item.Id)"  class="btn btn-outline-danger"><i class="fa fa-trash"></i> </button>
+				<a title="Onayla" href="/Admin/Appointment/ApproveAppointment/@item.Id" class="btn btn-outline-success"><i class="fa fa-check"></i>  </a>
+				<a title="İptal Et" href="/Admin/Appointment/CancelAppointment/@item.Id" class="btn btn-outline-warning"><i class="fa fa-times"></i>  </a>
+				<a title="Detayı Gör" href="/Admin/Appointment/AppointmentDetails/@item.Id" class="btn btn-outline-dark"><i class="fa fa-eye"></i> </a>
 			</td>
 		</tr>
 	}

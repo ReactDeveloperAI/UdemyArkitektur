@@ -13,34 +13,28 @@ namespace Arkitektur.WebUI.Areas.Admin.Controllers
             return View(response.Data);
         }
 
-        public IActionResult CreateAppointment()
-        {
-            return View();
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> CreateAppointment(CreateAppointmentDto AppointmentDto)
-        {
-            await _appointmentService.CreateAsync(AppointmentDto);
-            return RedirectToAction(nameof(Index));
-        }
-
-        public async Task<IActionResult> EditAppointment(int id)
+        public async Task<IActionResult> AppointmentDetails(int id)
         {
             var response = await _appointmentService.GetByIdAsync(id);
             return View(response.Data);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> EditAppointment(UpdateAppointmentDto AppointmentDto)
-        {
-            await _appointmentService.UpdateAsync(AppointmentDto);
-            return RedirectToAction(nameof(Index));
-        }
 
         public async Task<IActionResult> DeleteAppointment(int id)
         {
             await _appointmentService.DeleteAsync(id);
+            return RedirectToAction(nameof(Index));
+        }
+
+        public async Task<IActionResult> ApproveAppointment(int id)
+        {
+            await _appointmentService.ApproveAppointmentAsync(id);
+            return RedirectToAction(nameof(Index));
+        }
+
+        public async Task<IActionResult> CancelAppointment(int id)
+        {
+            await _appointmentService.CancelAppointmentAsync(id);
             return RedirectToAction(nameof(Index));
         }
     }
