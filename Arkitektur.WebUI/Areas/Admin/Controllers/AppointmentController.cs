@@ -1,5 +1,4 @@
-﻿using Arkitektur.WebUI.DTOs.AppointmentDtos;
-using Arkitektur.WebUI.Services.AppointmentServices;
+﻿using Arkitektur.WebUI.Services.AppointmentServices;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Arkitektur.WebUI.Areas.Admin.Controllers
