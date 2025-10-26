@@ -1,6 +1,5 @@
 ﻿using Arkitektur.WebUI.Base;
 using Arkitektur.WebUI.DTOs.AppointmentDtos;
-using Arkitektur.WebUI.DTOs.AppointmentDtos;
 using Arkitektur.WebUI.Exceptions;
 
 namespace Arkitektur.WebUI.Services.AppointmentServices
