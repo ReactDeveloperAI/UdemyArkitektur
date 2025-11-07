@@ -1,6 +1,7 @@
 ﻿using Arkitektur.Business.DTOs.TokenDtos;
 using Arkitektur.Business.DTOs.UserDtos;
 using Arkitektur.Business.Services.UserServices;
+using Arkitektur.Entity.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -25,4 +26,6 @@ public class UsersController(IUserService userService) : ControllerBase
         var response = await userService.LoginAsync(loginDto);
         return response.IsSuccessful ? Ok(response) : BadRequest(response);
     }
+
+    
 }
