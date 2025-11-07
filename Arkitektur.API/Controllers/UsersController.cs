@@ -27,5 +27,13 @@ public class UsersController(IUserService userService) : ControllerBase
         return response.IsSuccessful ? Ok(response) : BadRequest(response);
     }
 
-    
+
+    [HttpGet]
+    public async Task<ActionResult<List<ResultUserDto>>> GetAllUsers()
+    {
+        var response = await userService.GetAllUsersAsync();
+        return response.IsSuccessful ? Ok(response) : BadRequest(response);
+    }
+
+
 }

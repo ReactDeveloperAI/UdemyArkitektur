@@ -9,6 +9,7 @@ using Arkitektur.WebUI.Services.ContactServices;
 using Arkitektur.WebUI.Services.FeatureServices;
 using Arkitektur.WebUI.Services.FileServices;
 using Arkitektur.WebUI.Services.ProjectServices;
+using Arkitektur.WebUI.Services.UserServices;
 
 namespace Arkitektur.WebUI.Extensions
 {
@@ -63,6 +64,12 @@ namespace Arkitektur.WebUI.Extensions
             });
 
             services.AddHttpClient<IFeatureService, FeatureService>(options =>
+            {
+                options.BaseAddress = new Uri(apiOptions.BaseUrl);
+
+            });
+
+            services.AddHttpClient<IUserService, UserService>(options =>
             {
                 options.BaseAddress = new Uri(apiOptions.BaseUrl);
 

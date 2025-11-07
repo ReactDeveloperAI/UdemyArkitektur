@@ -11,4 +11,6 @@ public interface IUserService
 
     Task<BaseResult<TokenResponseDto>> LoginAsync(LoginDto loginDto);
 
+    Task<BaseResult<List<ResultUserDto>>> GetAllUsersAsync();
+
 }

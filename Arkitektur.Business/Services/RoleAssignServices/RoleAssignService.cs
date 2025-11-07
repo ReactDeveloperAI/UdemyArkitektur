@@ -60,7 +60,9 @@ public class RoleAssignService(UserManager<AppUser> _userManager, RoleManager<Ap
         {
             var assignRole = new AssignRoleDto
             {
+            
                 UserId = user.Id,
+                FullName = user.FirstName + " " + user.LastName,
                 RoleId = role.Id,
                 RoleName = role.Name,
                 RoleExist = userRoles.Contains(role.Name)

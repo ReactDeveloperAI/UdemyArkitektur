@@ -5,10 +5,11 @@ using Arkitektur.Business.Services.JwtServices;
 using Arkitektur.Entity.Entities;
 using Mapster;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace Arkitektur.Business.Services.UserServices;
 
-public class UserService(UserManager<AppUser> userManager,IJwtService jwtService) : IUserService
+public class UserService(UserManager<AppUser> userManager, IJwtService jwtService) : IUserService
 {
     public async Task<BaseResult<object>> CreateUserAsync(CreateUserDto userDto)
     {
@@ -40,5 +41,20 @@ public class UserService(UserManager<AppUser> userManager,IJwtService jwtService
 
         var tokenResponse = await jwtService.GenerateTokenAsync(user);
         return BaseResult<TokenResponseDto>.Success(tokenResponse);
+    }
+
+    public async Task<BaseResult<List<ResultUserDto>>> GetAllUsersAsync()
+    {
+        var users = await userManager.Users.ToListAsync();
+        var mappedUsers = users.Adapt<List<ResultUserDto>>();
+        foreach (var user in users)
+        {
+            var userRoles = await userManager.GetRolesAsync(user);
+
+            mappedUsers.Find(x => x.Id == user.Id).Roles = userRoles;
+        }
+
+
+        return BaseResult<List<ResultUserDto>>.Success(mappedUsers);
     }
 }
