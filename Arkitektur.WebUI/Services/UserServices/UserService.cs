@@ -43,7 +43,7 @@ namespace Arkitektur.WebUI.Services.UserServices
 
            claims.Add(new Claim("Token",result.Data.Token));
 
-           var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+           var claimsIdentity = new ClaimsIdentity(claims, JwtBearerDefaults.AuthenticationScheme);
 
            var authProperties = new AuthenticationProperties
            {
@@ -51,7 +51,7 @@ namespace Arkitektur.WebUI.Services.UserServices
                IsPersistent = true
            };
 
-           await _httpContextAccessor.HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,
+           await _httpContextAccessor.HttpContext.SignInAsync(JwtBearerDefaults.AuthenticationScheme,
                new ClaimsPrincipal(claimsIdentity), authProperties);
 
            return result;
