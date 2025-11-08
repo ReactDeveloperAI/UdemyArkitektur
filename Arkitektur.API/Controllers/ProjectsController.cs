@@ -1,5 +1,6 @@
 ﻿using Arkitektur.Business.DTOs.ProjectDtos;
 using Arkitektur.Business.Services.ProjectServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Arkitektur.API.Controllers;
@@ -8,6 +9,7 @@ namespace Arkitektur.API.Controllers;
 [ApiController]
 public class ProjectsController(IProjectService projectService) : ControllerBase
 {
+    [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<List<ResultProjectDto>>> GetAll()
     {
@@ -16,6 +18,7 @@ public class ProjectsController(IProjectService projectService) : ControllerBase
         return response.IsSuccessful ? Ok(response) : BadRequest(response);
     }
 
+    [AllowAnonymous]
     [HttpGet("WithCategories")]
     public async Task<ActionResult<List<ResultProjectDto>>> GetProjectsWithCategories()
     {
@@ -24,6 +27,7 @@ public class ProjectsController(IProjectService projectService) : ControllerBase
         return response.IsSuccessful ? Ok(response) : BadRequest(response);
     }
 
+    [AllowAnonymous]
     [HttpGet("{id}")]
     public async Task<ActionResult<ResultProjectDto>> GetById(int id)
     {

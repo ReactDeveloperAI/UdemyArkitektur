@@ -1,5 +1,6 @@
 ﻿using Arkitektur.Business.DTOs.AboutDtos;
 using Arkitektur.Business.Services.AboutServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Arkitektur.API.Controllers;
@@ -10,7 +11,7 @@ namespace Arkitektur.API.Controllers;
 
 public class AboutsController(IAboutService aboutService) : ControllerBase
 {
-
+    [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<List<ResultAboutDto>>> GetAll()
     {

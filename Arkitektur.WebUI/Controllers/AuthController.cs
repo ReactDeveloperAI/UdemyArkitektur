@@ -12,7 +12,6 @@ namespace Arkitektur.WebUI.Controllers
         }
 
 
-        //şifre: Password123*
         [HttpPost]
         public async Task<IActionResult> Login(LoginDto model)
         {

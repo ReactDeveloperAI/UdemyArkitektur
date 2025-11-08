@@ -1,5 +1,6 @@
 ﻿using Arkitektur.Business.DTOs.BannerDtos;
 using Arkitektur.Business.Services.BannerServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,6 +10,7 @@ namespace Arkitektur.API.Controllers;
 [ApiController]
 public class BannersController(IBannerService bannerService) : ControllerBase
 {
+    [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<List<ResultBannerDto>>> GetAll()
     {
