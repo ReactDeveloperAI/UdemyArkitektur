@@ -6,6 +6,12 @@ namespace Arkitektur.WebUI.Services.CategoryServices
 {
     public class CategoryService(HttpClient _client) : ICategoryService
     {
+        public async Task<BaseResult<List<ResultCategoriesWithProjectsDto>>> GetCategoriesWithProjectsAsync()
+        {
+            return await _client.GetFromJsonAsync<BaseResult<List<ResultCategoriesWithProjectsDto>>>(
+                "categories/WithProjects");
+        }
+
         public async Task<BaseResult<List<ResultCategoryDto>>> GetAllAsync()
         {
             return await _client.GetFromJsonAsync<BaseResult<List<ResultCategoryDto>>>("categories");
