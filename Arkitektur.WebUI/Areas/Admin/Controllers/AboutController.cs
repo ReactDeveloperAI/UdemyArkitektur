@@ -1,4 +1,5 @@
-﻿using Arkitektur.WebUI.DTOs.AboutDtos;
+﻿using Arkitektur.WebUI.Consts;
+using Arkitektur.WebUI.DTOs.AboutDtos;
 using Arkitektur.WebUI.Services.AboutServices;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -6,8 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Arkitektur.WebUI.Areas.Admin.Controllers
 {
-    [Area("Admin")]
-    [Authorize]
+    [Area(Area.Admin)]
+    [Authorize(Roles = Roles.Admin)]
     public class AboutController(IAboutService _aboutService) : Controller
     {
         public async Task<IActionResult> Index()

@@ -1,11 +1,14 @@
 ﻿using Arkitektur.WebUI.Consts;
 using Arkitektur.WebUI.DTOs.TeamDtos;
 using Arkitektur.WebUI.Services.TeamServices;
+using Arkitektur.WebUI.Services.TeamSocialServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Arkitektur.WebUI.Areas.Admin.Controllers
 {
     [Area(Area.Admin)]
+    [Authorize(Roles = Roles.Admin)]
 
     public class TeamController(ITeamService _teamService) : Controller
     {
@@ -44,5 +47,7 @@ namespace Arkitektur.WebUI.Areas.Admin.Controllers
             await _teamService.DeleteAsync(id);
             return RedirectToAction(nameof(Index));
         }
+
+       
     }
 }

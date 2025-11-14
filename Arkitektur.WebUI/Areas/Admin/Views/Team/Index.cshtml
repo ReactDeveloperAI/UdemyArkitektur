@@ -24,8 +24,9 @@
 			<td colspan="2"><img src="@item.ImageUrl" style="height:100px;width:100px"/>  @item.NameSurname</td>
 			<td>@item.Title</td>
 			<td>
-				<button onclick="deleteTeam(@item.Id)" class="btn btn-outline-danger"  ><i class="fa fa-trash"></i> </button>
-				<a  href="/Admin/Team/UpdateTeam/@item.Id" class="btn btn-outline-info"><i class="fa fa-edit"></i> </a>
+				<button title="Sil" onclick="deleteTeam(@item.Id)" class="btn btn-outline-danger"  ><i class="fa fa-trash"></i> </button>
+				<a title="Güncelle" href="/Admin/Team/UpdateTeam/@item.Id" class="btn btn-outline-info"><i class="fa fa-edit"></i> </a>
+				<a title="Sosyal Medya Ekle" href="/Admin/Team/AssignSocial/@item.Id" class="btn btn-outline-info"><i class="fab fa-linkedin"></i> </a>
 			</td>
 		</tr>
 	}
