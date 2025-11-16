@@ -1,4 +1,3 @@
-﻿namespace Arkitektur.WebUI.DTOs.CategoryDtos
-{
-    public record CreateCategoryDto(string? CategoryName);
-}
+﻿namespace Arkitektur.WebUI.DTOs.CategoryDtos;
+
+public record CreateCategoryDto(string? CategoryName);

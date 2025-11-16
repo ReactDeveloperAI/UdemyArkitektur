@@ -1,7 +1,6 @@
-﻿namespace Arkitektur.WebUI.DTOs.FileDtos
+﻿namespace Arkitektur.WebUI.DTOs.FileDtos;
+
+public class ResultFileDto
 {
-    public class ResultFileDto
-    {
-        public string ImageUrl { get; set; }
-    }
+    public string ImageUrl { get; set; }
 }

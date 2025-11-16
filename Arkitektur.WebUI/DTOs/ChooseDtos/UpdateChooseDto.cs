@@ -1,10 +1,9 @@
-﻿namespace Arkitektur.WebUI.DTOs.ChooseDtos
+﻿namespace Arkitektur.WebUI.DTOs.ChooseDtos;
+
+public class UpdateChooseDto
 {
-    public class UpdateChooseDto
-    {
-        public int Id { get; set; }
-        public string? Title { get; set; }
-        public string? Description { get; set; }
-        public string? Icon { get; set; }
-    }
+    public int Id { get; set; }
+    public string? Title { get; set; }
+    public string? Description { get; set; }
+    public string? Icon { get; set; }
 }

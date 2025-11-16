@@ -1,12 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace Arkitektur.WebUI.ViewComponents.AdminLayoutComponents
+namespace Arkitektur.WebUI.ViewComponents.AdminLayoutComponents;
+
+public class AdminLayoutSidebarComponent: ViewComponent
 {
-    public class AdminLayoutSidebarComponent: ViewComponent
+    public IViewComponentResult Invoke()
     {
-        public IViewComponentResult Invoke()
-        {
-            return View();
-        }
+        return View();
     }
 }

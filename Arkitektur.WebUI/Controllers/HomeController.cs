@@ -1,16 +1,15 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace Arkitektur.WebUI.Controllers
+namespace Arkitektur.WebUI.Controllers;
+
+public class HomeController : Controller
 {
-    public class HomeController : Controller
+
+    public IActionResult Index()
     {
-
-        public IActionResult Index()
-        {
-            return View();
-        }
-
-
-
+        return View();
     }
+
+
+
 }

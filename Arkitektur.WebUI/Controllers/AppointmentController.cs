@@ -2,21 +2,20 @@
 using Arkitektur.WebUI.Services.AppointmentServices;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Arkitektur.WebUI.Controllers
+namespace Arkitektur.WebUI.Controllers;
+
+public class AppointmentController(IAppointmentService _appointmentService) : Controller
 {
-    public class AppointmentController(IAppointmentService _appointmentService) : Controller
+    public IActionResult Index()
     {
-        public IActionResult Index()
-        {
-            return View();
-        }
+        return View();
+    }
 
 
-        [HttpPost]
-        public async Task<IActionResult> MakeAppointment(CreateAppointmentDto appointmentDto)
-        {
-            await _appointmentService.CreateAsync(appointmentDto);
-            return NoContent();
-        }
+    [HttpPost]
+    public async Task<IActionResult> MakeAppointment(CreateAppointmentDto appointmentDto)
+    {
+        await _appointmentService.CreateAsync(appointmentDto);
+        return NoContent();
     }
 }

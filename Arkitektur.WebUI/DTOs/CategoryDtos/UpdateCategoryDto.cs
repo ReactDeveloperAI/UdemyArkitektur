@@ -1,5 +1,4 @@
-﻿namespace Arkitektur.WebUI.DTOs.CategoryDtos
-{
-    public record UpdateCategoryDto(int Id,
-        string? CategoryName);
-}
+﻿namespace Arkitektur.WebUI.DTOs.CategoryDtos;
+
+public record UpdateCategoryDto(int Id,
+    string? CategoryName);

@@ -1,10 +1,9 @@
-﻿namespace Arkitektur.WebUI.DTOs.BannerDtos
+﻿namespace Arkitektur.WebUI.DTOs.BannerDtos;
+
+public class ResultBannerDto
 {
-    public class ResultBannerDto
-    {
-        public int Id { get; set; }
-        public string Title { get; set; }
-        public string Description { get; set; }
-        public string ImageUrl { get; set; }
-    }
+    public int Id { get; set; }
+    public string Title { get; set; }
+    public string Description { get; set; }
+    public string ImageUrl { get; set; }
 }

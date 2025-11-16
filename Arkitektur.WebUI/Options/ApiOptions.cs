@@ -1,7 +1,6 @@
-﻿namespace Arkitektur.WebUI.Options
+﻿namespace Arkitektur.WebUI.Options;
+
+public class ApiOptions
 {
-    public class ApiOptions
-    {
-        public string BaseUrl { get; set; }
-    }
+    public string BaseUrl { get; set; }
 }

@@ -1,12 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace Arkitektur.WebUI.ViewComponents.UILayoutComponents
+namespace Arkitektur.WebUI.ViewComponents.UILayoutComponents;
+
+public class _UILayoutNavbarViewComponent: ViewComponent
 {
-    public class _UILayoutNavbarViewComponent: ViewComponent
+    public IViewComponentResult Invoke()
     {
-        public IViewComponentResult Invoke()
-        {
-            return View();
-        }
+        return View();
     }
 }

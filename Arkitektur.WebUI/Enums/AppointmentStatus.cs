@@ -1,9 +1,8 @@
-﻿namespace Arkitektur.WebUI.Enums
+﻿namespace Arkitektur.WebUI.Enums;
+
+public enum AppointmentStatus
 {
-    public enum AppointmentStatus
-    {
-        Beklemede = 0,
-        Onaylandı = 1,
-        İptal = 2
-    }
+    Beklemede = 0,
+    Onaylandı = 1,
+    İptal = 2
 }

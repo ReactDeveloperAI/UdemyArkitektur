@@ -1,8 +1,7 @@
-﻿namespace Arkitektur.Business.DTOs.TokenDtos
+﻿namespace Arkitektur.Business.DTOs.TokenDtos;
+
+public class TokenResponseDto
 {
-    public class TokenResponseDto
-    {
-        public string Token { get; set; }
-        public DateTime ExpireTime { get; set; }
-    }
+    public string Token { get; set; }
+    public DateTime ExpireTime { get; set; }
 }

@@ -1,9 +1,8 @@
-﻿namespace Arkitektur.WebUI.DTOs.TokenDtos
-{
-    public class TokenResponseDto
-    {
-        public string Token { get; set; }
+﻿namespace Arkitektur.WebUI.DTOs.TokenDtos;
 
-        public DateTime ExpireTime { get; set; }
-    }
+public class TokenResponseDto
+{
+    public string Token { get; set; }
+
+    public DateTime ExpireTime { get; set; }
 }
